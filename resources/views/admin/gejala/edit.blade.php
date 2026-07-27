@@ -151,6 +151,7 @@
                 <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
             </div>
 
+            <input type="hidden" name="media_type" value="image" />
         </form>
     </main>
 @endsection
