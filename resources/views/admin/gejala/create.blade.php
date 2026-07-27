@@ -164,24 +164,6 @@
             </div>
 
             <hr class="my-6">
-
-            <div class="row align-items-center mt-5">
-                <div class="col-md-2">
-                    <label class="form-label">Link YouTube Video</label>
-                </div>
-                <div class="col-md-8 col-xl-5">
-                    <div class="">
-                        <input type="url" name="media_url" value="{{ old('media_url') }}"
-                               class="form-control @error('media_url') is-invalid @enderror">
-
-                        @error('media_url')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                </div>
-            </div>
-
-            <hr class="my-6">
             <div class="d-flex d-md-none justify-content-end gap-2">
                 <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
             </div>

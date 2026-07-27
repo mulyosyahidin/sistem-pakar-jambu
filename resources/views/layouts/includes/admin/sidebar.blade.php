@@ -7,9 +7,9 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <a class="navbar-brand d-inline-block py-lg-1 mb-lg-5" href="{{ route('home') }}">
-            <img src="{{ asset('assets/images/logo-dark.png') }}" class="logo-dark h-rem-8 h-rem-md-10"
+            <img src="{{ asset('assets/images/icon.png') }}" class="logo-dark h-rem-8 h-rem-md-10 rounded"
                  alt="...">
-            <img src="{{ asset('assets/images/logo-light.png') }}" class="logo-light h-rem-8 h-rem-md-10"
+            <img src="{{ asset('assets/images/icon.png') }}" class="logo-light h-rem-8 h-rem-md-10 rounded"
                  alt="...">
         </a>
         <div class="navbar-user d-lg-none">
