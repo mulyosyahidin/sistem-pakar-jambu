@@ -34,10 +34,10 @@
                 <div class="col-md-8 col-xl-5">
                     <div class="">
                         <input type="text" name="nama" value="{{ old('nama') }}"
-                               class="form-control @error('nama') is-invalid @enderror" required>
+                            class="form-control @error('nama') is-invalid @enderror" required>
 
                         @error('nama')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -51,19 +51,17 @@
                 </div>
                 <div class="col-md-8 col-xl-5">
                     <div class="">
-                        <select name="id_kategori" class="form-select @error('id_kategori') is-invalid @enderror"
-                                required>
+                        <select name="id_kategori" class="form-select @error('id_kategori') is-invalid @enderror" required>
                             <option value="">Pilih Kategori</option>
-                            @foreach($kategori as $item)
-                                <option value="{{ $item->id }}"
-                                    {{ old('id_kategori') == $item->id ? 'selected' : '' }}>
+                            @foreach ($kategori as $item)
+                                <option value="{{ $item->id }}" {{ old('id_kategori') == $item->id ? 'selected' : '' }}>
                                     {{ $item->nama }}
                                 </option>
                             @endforeach
                         </select>
 
                         @error('id_kategori')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -78,10 +76,10 @@
                 <div class="col-md-8 col-xl-5">
                     <div class="">
                         <input type="text" name="kode" value="{{ old('kode') }}"
-                               class="form-control @error('kode') is-invalid @enderror" required>
+                            class="form-control @error('kode') is-invalid @enderror" required>
 
                         @error('kode')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -96,10 +94,10 @@
                 <div class="col-md-8 col-xl-5">
                     <div class="">
                         <input type="text" name="bobot" value="{{ old('bobot') }}"
-                               class="form-control @error('bobot') is-invalid @enderror" required>
+                            class="form-control @error('bobot') is-invalid @enderror" required>
 
                         @error('bobot')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -113,33 +111,10 @@
                 </div>
                 <div class="col-md-8 col-xl-5">
                     <div class="">
-                        <textarea name="deskripsi"
-                                  class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi') }}</textarea>
+                        <textarea name="deskripsi" class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi') }}</textarea>
 
                         @error('deskripsi')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                </div>
-            </div>
-
-            <hr class="my-6">
-
-            <div class="row align-items-center mt-5">
-                <div class="col-md-2">
-                    <label class="form-label">Jenis Media</label>
-                </div>
-                <div class="col-md-8 col-xl-5">
-                    <div class="">
-                        <select name="media_type" class="form-select @error('media_type') is-invalid @enderror"
-                                required>
-                            <option value="">Pilih Jenis</option>
-                            <option value="image" {{ old('media_type') == 'image' ? 'selected' : '' }}>Gambar</option>
-                            <option value="video" {{ old('media_type') == 'video' ? 'selected' : '' }}>Video</option>
-                        </select>
-
-                        @error('media_type')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
@@ -154,10 +129,10 @@
                 <div class="col-md-8 col-xl-5">
                     <div class="">
                         <input type="file" name="media_file"
-                               class="form-control @error('media_file') is-invalid @enderror">
+                            class="form-control @error('media_file') is-invalid @enderror">
 
                         @error('media_file')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                            <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
                 </div>
