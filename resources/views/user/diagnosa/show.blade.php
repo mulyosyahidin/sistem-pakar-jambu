@@ -30,14 +30,6 @@
                     <th>Tanggal</th>
                     <td><b>{{ $diagnosa->created_at->translatedFormat('l, d M Y H:i') }}</b></td>
                 </tr>
-                <tr>
-                    <th>Hama Terdiagnosa</th>
-                    <td><b>{{ $diagnosa->hama->nama }}</b></td>
-                </tr>
-                <tr>
-                    <th>Persentase</th>
-                    <td><b>{{ $diagnosa->persentase }}%</b></td>
-                </tr>
             </table>
         </div>
 
@@ -67,19 +59,57 @@
             <div class="card-body p-0 p-xxl-6">
                 <div class="d-flex justify-content-between align-items-center mb-5">
                     <div>
-                        <h5>Solusi Penanganan</h5>
+                        <h5>Hasil Diagnosa</h5>
                     </div>
                 </div>
-                <div class="vstack gap-6">
-                    @foreach ($diagnosa->hama->solusi as $solusi)
-                        <div class="hover">
-                            <div class="d-flex align-items-center gap-3">
-                                <div>
-                                    <span class="badge bg-info">
-                                         {{ $loop->iteration }}
-                                    </span>
-                                    <p class="text-muted text-xs">{{ $solusi->solusi }}</p>
-                                </div>
+
+                <ul class="nav nav-tabs" role="tablist">
+                    @foreach ($hasilHama as $hasil)
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {{ $loop->first ? 'active' : '' }}"
+                                    id="hama-{{ $loop->index }}-tab"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#hama-{{ $loop->index }}"
+                                    type="button"
+                                    role="tab"
+                                    aria-controls="hama-{{ $loop->index }}"
+                                    aria-selected="{{ $loop->first ? 'true' : 'false' }}">
+                                {{ $hasil['hama']->nama }}
+                                <span class="badge bg-secondary ms-2">{{ $loop->iteration }}</span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ul>
+
+                <div class="tab-content pt-5">
+                    @foreach ($hasilHama as $hasil)
+                        <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}"
+                             id="hama-{{ $loop->index }}"
+                             role="tabpanel"
+                             aria-labelledby="hama-{{ $loop->index }}-tab">
+                            <div class="table-responsive">
+                                <table class="table table-condensed table-hover mb-5">
+                                    <tr>
+                                        <th>Hama</th>
+                                        <td><b>{{ $hasil['hama']->nama }}</b></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Persentase</th>
+                                        <td><b>{{ $hasil['persentase'] }}%</b></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <h6 class="mb-4">Solusi Penanganan</h6>
+                            <div class="vstack gap-4">
+                                @forelse ($hasil['hama']->solusi as $solusi)
+                                    <div class="d-flex align-items-start gap-3">
+                                        <span class="badge bg-info">{{ $loop->iteration }}</span>
+                                        <p class="text-muted text-xs mb-0">{{ $solusi->solusi }}</p>
+                                    </div>
+                                @empty
+                                    <p class="text-muted text-xs mb-0">Solusi penanganan belum tersedia.</p>
+                                @endforelse
                             </div>
                         </div>
                     @endforeach

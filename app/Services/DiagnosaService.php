@@ -44,7 +44,7 @@ class DiagnosaService
     public function hitung(): array
     {
         $gejalaDiagnosa = $this->diagnosa->gejala()->get()->sortByDesc('bobot');
-        $dataHama = Hama::with('gejala')->orderBy('kode')->get();
+        $dataHama = Hama::with(['gejala', 'solusi'])->orderBy('kode')->get();
         $matrixNilaiCf = $this->matrixNilaiCf();
 
         $data = [];
@@ -264,6 +264,25 @@ class DiagnosaService
         $hamaTertinggi = collect($hasilPerhitungan)->sortByDesc('cf_kombinasi.result')->first();
 
         return $hamaTertinggi;
+    }
+
+    /**
+     * Mengambil hasil hama dengan persentase lebih dari nol.
+     *
+     * Hasil ini dihitung ulang dari gejala pada diagnosa sehingga tidak
+     * memerlukan penyimpanan hasil hama tambahan pada model Diagnosa.
+     */
+    public function hamaDenganPersentase(): array
+    {
+        return collect($this->hitung())
+            ->filter(fn ($hasil) => (float) $hasil['cf_kombinasi']['result'] > 0)
+            ->sortByDesc('cf_kombinasi.result')
+            ->map(fn ($hasil) => [
+                'hama' => $hasil['hama'],
+                'persentase' => $hasil['cf_kombinasi']['persentase'],
+            ])
+            ->values()
+            ->all();
     }
 
     /**

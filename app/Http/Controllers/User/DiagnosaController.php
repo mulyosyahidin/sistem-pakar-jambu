@@ -67,8 +67,9 @@ class DiagnosaController extends Controller
     public function show(Diagnosa $diagnosa)
     {
         $diagnosa->load('gejala', 'hama');
+        $hasilHama = (new DiagnosaService($diagnosa))->hamaDenganPersentase();
 
-        return view('user.diagnosa.show', compact('diagnosa'));
+        return view('user.diagnosa.show', compact('diagnosa', 'hasilHama'));
     }
 
     public function destroy(Diagnosa $diagnosa)
