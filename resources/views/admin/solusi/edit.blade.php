@@ -30,17 +30,10 @@
 
             <div class="row align-items-center mt-5">
                 <div class="col-md-2">
-                    <label class="form-label">Solusi</label>
+                    <label class="form-label" for="nomor">Kode</label>
                 </div>
                 <div class="col-md-8 col-xl-5">
-                    <div class="">
-                        <input type="text" name="solusi" value="{{ old('solusi', $solusi->solusi) }}"
-                               class="form-control @error('solusi') is-invalid @enderror" required>
-
-                        @error('solusi')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    <x-input-kode :prefix="\App\Models\Solusi::KODE_PREFIX" :value="$solusi->nomor_kode" />
                 </div>
             </div>
 
@@ -48,14 +41,14 @@
 
             <div class="row align-items-center mt-5">
                 <div class="col-md-2">
-                    <label class="form-label">Kode</label>
+                    <label class="form-label" for="solusi">Solusi</label>
                 </div>
                 <div class="col-md-8 col-xl-5">
                     <div class="">
-                        <input type="text" name="kode" value="{{ old('kode', $solusi->kode) }}"
-                               class="form-control @error('kode') is-invalid @enderror" required>
+                        <textarea name="solusi" id="solusi" rows="5"
+                                  class="form-control @error('solusi') is-invalid @enderror" required>{{ old('solusi', $solusi->solusi) }}</textarea>
 
-                        @error('kode')
+                        @error('solusi')
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>

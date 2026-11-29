@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasKode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Solusi extends Model
 {
-    use HasFactory;
+    use HasFactory, HasKode;
 
     /**
      * Tabel yang digunakan model
@@ -32,4 +33,9 @@ class Solusi extends Model
         'kode',
         'solusi',
     ];
+
+    /**
+     * Awalan kode solusi, contoh: S01
+     */
+    public const KODE_PREFIX = 'S';
 }

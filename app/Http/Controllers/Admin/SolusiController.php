@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Concerns\ValidatesKode;
 use App\Http\Controllers\Controller;
 use App\Models\Solusi;
 use Illuminate\Http\Request;
@@ -9,12 +10,14 @@ use Illuminate\Http\Response;
 
 class SolusiController extends Controller
 {
+    use ValidatesKode;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $data = Solusi::orderBy('kode')->get();
+        $data = Solusi::orderByRaw('LENGTH(kode), kode')->get();
 
         return view('admin.solusi.index', compact('data'));
     }
@@ -26,7 +29,9 @@ class SolusiController extends Controller
      */
     public function create()
     {
-        return view('admin.solusi.create');
+        $nomorBerikutnya = Solusi::formatNomor(Solusi::nomorBerikutnya());
+
+        return view('admin.solusi.create', compact('nomorBerikutnya'));
     }
 
     /**
@@ -36,10 +41,12 @@ class SolusiController extends Controller
      */
     public function store(Request $request)
     {
+        $this->susunKode($request, Solusi::class);
+
         $request->validate([
-            'kode' => 'required|string|max:4|unique:solusi,kode',
+            ...$this->aturanKode(Solusi::class),
             'solusi' => 'required|string',
-        ]);
+        ], $this->pesanKode(Solusi::class, 'solusi'));
 
         Solusi::create($request->all());
 
@@ -73,10 +80,12 @@ class SolusiController extends Controller
      */
     public function update(Request $request, Solusi $solusi)
     {
+        $this->susunKode($request, Solusi::class);
+
         $request->validate([
-            'kode' => 'required|string|max:4|unique:solusi,kode,'.$solusi->id,
+            ...$this->aturanKode(Solusi::class, $solusi),
             'solusi' => 'required|string',
-        ]);
+        ], $this->pesanKode(Solusi::class, 'solusi'));
 
         $solusi->update($request->all());
 
