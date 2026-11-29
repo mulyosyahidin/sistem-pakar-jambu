@@ -61,8 +61,29 @@ class User extends Authenticatable
             get: function () {
                 return $this->profile_picture
                     ? asset($this->profile_picture)
-                    : 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&color=7F9CF5&background=EBF4FF';
+                    : $this->avatarInisial();
             }
         );
+    }
+
+    /**
+     * Avatar default berupa inisial nama (SVG, dibuat lokal tanpa layanan eksternal)
+     */
+    protected function avatarInisial(): string
+    {
+        $inisial = collect(preg_split('/\s+/', trim((string) $this->name)))
+            ->filter()
+            ->take(2)
+            ->map(fn ($kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
+            ->implode('');
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">'
+            .'<rect width="64" height="64" fill="#EBF4FF"/>'
+            .'<text x="50%" y="50%" dy=".1em" fill="#7F9CF5" font-family="Helvetica, Arial, sans-serif" '
+            .'font-size="26" text-anchor="middle" dominant-baseline="middle">'
+            .e($inisial ?: '?')
+            .'</text></svg>';
+
+        return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }
 }

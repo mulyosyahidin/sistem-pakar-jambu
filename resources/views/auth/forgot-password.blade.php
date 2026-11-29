@@ -13,8 +13,8 @@
 
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/main.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/utility.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f=satoshi@900,700,500,300,401,400&amp;display=swap">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap-icons/1.11.3/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/satoshi/satoshi.css') }}">
 
     @vite(['resources/js/app.js'])
 </head>

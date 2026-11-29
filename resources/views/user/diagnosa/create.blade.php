@@ -23,7 +23,7 @@
         }
     </style>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/toastify-js/1.12.0/toastify.css') }}">
 @endsection
 
 @section('content')
@@ -136,7 +136,7 @@
 @endsection
 
 @push('custom_js')
-    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="{{ asset('assets/vendor/toastify-js/1.12.0/toastify.js') }}"></script>
 
     <script>
         let selectedItems = {};

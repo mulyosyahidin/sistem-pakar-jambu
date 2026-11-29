@@ -11,10 +11,10 @@
 
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/main.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/utility.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f=satoshi@900,700,500,300,401,400&amp;display=swap">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap-icons/1.11.3/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/fonts/satoshi/satoshi.css') }}">
 
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.0.0/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/vendor/datatables/2.0.0/dataTables.bootstrap5.min.css') }}">
 
     <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/icon.svg') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon/apple-touch-icon.png') }}">
@@ -134,15 +134,15 @@
 
 @yield('custom_html')
 
-<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+<script src="{{ asset('assets/vendor/choices.js/11.2.4/choices.min.js') }}"></script>
 <script src="{{ asset('assets/themes/satoshi/js/main.js') }}"></script>
 <script src="{{ asset('assets/themes/satoshi/js/switcher.js') }}"></script>
 
 <!-- Plugins -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://cdn.datatables.net/2.0.0/js/dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/2.0.0/js/dataTables.bootstrap5.min.js"></script>
+<script src="{{ asset('assets/vendor/jquery/3.7.1/jquery.min.js') }}" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{{ asset('assets/vendor/sweetalert2/11.26.26/sweetalert2.all.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/datatables/2.0.0/dataTables.min.js') }}"></script>
+<script src="{{ asset('assets/vendor/datatables/2.0.0/dataTables.bootstrap5.min.js') }}"></script>
 
 <script>
     let logoutLinks = document.querySelectorAll('.logout-link');
