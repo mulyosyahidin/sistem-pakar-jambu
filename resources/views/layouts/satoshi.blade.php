@@ -29,6 +29,19 @@
     @yield('custom_head')
 
     <style>
+        /* Foto profil selalu bulat & tidak lonjong walau rasio fotonya bukan persegi */
+        .avatar {
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
         .is-invalid {
             border-color: #dc3545;
         }
