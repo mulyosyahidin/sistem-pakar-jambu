@@ -15,7 +15,7 @@
                                 <a href="{{ route('admin.gejala.index') }}" class="btn-close text-xs"></a>
                             </div>
                             <div class="vr opacity-20 my-1"></div>
-                            <h1 class="h4 ls-tight">Edit Gejala Baru</h1>
+                            <h1 class="h4 ls-tight">Edit Gejala</h1>
                         </div>
                     </div>
                     <div class="col-auto d-none d-md-block">

@@ -1,5 +1,5 @@
 @extends('layouts.satoshi')
-@section('title', 'Tambah Data Hama')
+@section('title', 'Tambah Data Gejala')
 
 @section('content')
     <main class="container-fluid px-6 pb-10">
@@ -11,10 +11,10 @@
                     <div class="col">
                         <div class="d-flex align-items-center gap-4">
                             <div>
-                                <a href="{{ route('admin.hama.index') }}" class="btn-close text-xs"></a>
+                                <a href="{{ route('admin.gejala.index') }}" class="btn-close text-xs"></a>
                             </div>
                             <div class="vr opacity-20 my-1"></div>
-                            <h1 class="h4 ls-tight">Tambah Hama Baru</h1>
+                            <h1 class="h4 ls-tight">Tambah Gejala Baru</h1>
                         </div>
                     </div>
                     <div class="col-auto d-none d-md-block">
