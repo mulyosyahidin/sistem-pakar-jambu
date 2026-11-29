@@ -73,16 +73,20 @@
 
             <div class="row align-items-center mt-5">
                 <div class="col-md-2">
-                    <label class="form-label">Kode</label>
+                    <label class="form-label" for="nomor">Kode</label>
                 </div>
                 <div class="col-md-8 col-xl-5">
-                    <div class="">
-                        <input type="text" name="kode" value="{{ old('kode', $gejala->kode) }}"
-                            class="form-control @error('kode') is-invalid @enderror" required>
+                    @php($errorKode = $errors->first('nomor') ?: $errors->first('kode'))
+                    <div class="input-group {{ $errorKode ? 'has-validation' : '' }}">
+                        <span class="input-group-text fw-bold">{{ \App\Models\Gejala::KODE_PREFIX }}</span>
+                        <input type="text" name="nomor" id="nomor" value="{{ old('nomor', $nomorSaatIni) }}"
+                            inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3"
+                            title="Isi dengan angka 1 sampai 3 digit"
+                            class="form-control {{ $errorKode ? 'is-invalid' : '' }}" required>
 
-                        @error('kode')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                        @if ($errorKode)
+                            <div class="invalid-feedback">{{ $errorKode }}</div>
+                        @endif
                     </div>
                 </div>
             </div>
