@@ -62,21 +62,21 @@
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('admin.hama.*') }}" href="{{ route('admin.hama.index') }}">
-                        <i class="bi bi-bag-x-fill"></i>
+                        <i class="bi bi-bug-fill"></i>
                         <span>Hama</span>
                     </a>
                 </li>
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass(['admin.gejala.*', 'admin.kategori-gejala.*']) }}" href="{{ route('admin.gejala.index') }}">
-                        <i class="bi bi-question-circle-fill"></i>
+                        <i class="bi bi-list-check"></i>
                         <span>Gejala</span>
                     </a>
                 </li>
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('admin.solusi.*') }}" href="{{ route('admin.solusi.index') }}">
-                        <i class="bi bi-check-square-fill"></i>
+                        <i class="bi bi-lightbulb-fill"></i>
                         <span>Solusi</span>
                     </a>
                 </li>
@@ -90,7 +90,7 @@
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('admin.basis-pengetahuan.*') }}" href="{{ route('admin.basis-pengetahuan.index') }}">
-                        <i class="bi bi-bookmark-fill"></i>
+                        <i class="bi bi-diagram-3-fill"></i>
                         <span>Basis Pengetahuan</span>
                     </a>
                 </li>
@@ -111,7 +111,7 @@
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('admin.diagnosa.*') }}" href="{{ route('admin.diagnosa.index') }}">
-                        <i class="bi bi-clipboard2-pulse"></i>
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
                         <span>Diagnosa</span>
                     </a>
                 </li>
