@@ -38,7 +38,9 @@ return [
             'driver' => 'database',
             'table' => 'jobs',
             'queue' => 'default',
-            'retry_after' => 90,
+            // Harus lebih besar dari timeout job terlama (BuatBackup: 3600 detik),
+            // supaya job yang masih berjalan tidak diambil ulang oleh worker lain
+            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 3700),
             'after_commit' => false,
         ],
 

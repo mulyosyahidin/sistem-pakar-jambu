@@ -115,6 +115,20 @@
                         <span>Diagnosa</span>
                     </a>
                 </li>
+
+                <!-- Sistem Group -->
+                <li class="nav-item my-2 mt-5">
+                    <div class="navbar-heading text-muted fw-bold text-xs px-3">
+                        Sistem
+                    </div>
+                </li>
+
+                <li class="nav-item my-1">
+                    <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('admin.backup.*') }}" href="{{ route('admin.backup.index') }}">
+                        <i class="bi bi-database-fill-down"></i>
+                        <span>Backup</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

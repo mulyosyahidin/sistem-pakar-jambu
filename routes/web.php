@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\BasisPengetahuanController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DiagnosaController as AdminDiagnosaController;
@@ -50,6 +51,11 @@ Route::group(['middleware' => ['auth', 'role:admin'], 'prefix' => 'admin', 'as' 
     Route::resource('users', UserController::class)->only(['index', 'show', 'destroy']);
     Route::get('/diagnosa', [AdminDiagnosaController::class, 'index'])->name('diagnosa.index');
     Route::get('/diagnosa/{diagnosa}', [AdminDiagnosaController::class, 'show'])->name('diagnosa.show');
+
+    Route::get('/backup', [BackupController::class, 'index'])->name('backup.index');
+    Route::post('/backup', [BackupController::class, 'store'])->name('backup.store');
+    Route::get('/backup/{backup}/download', [BackupController::class, 'download'])->name('backup.download');
+    Route::delete('/backup/{backup}', [BackupController::class, 'destroy'])->name('backup.destroy');
 });
 
 Route::group(['middleware' => ['auth'], 'prefix' => 'profil', 'as' => 'profil.'], function () {

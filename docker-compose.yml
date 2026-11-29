@@ -61,6 +61,35 @@ services:
           cpus: "1"
           memory: 512M
 
+  queue:
+    image: ${DOCKER_IMAGE}
+    container_name: sistem-pakar-jambu-queue
+    restart: unless-stopped
+    env_file:
+      - .env
+    # Worker antrian untuk proses latar belakang (contoh: backup).
+    # --max-time membuat worker restart tiap jam supaya memori tetap bersih.
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=1", "--timeout=3600", "--max-time=3600"]
+    depends_on:
+      # Tunggu app sehat = migration (termasuk tabel jobs) sudah selesai dijalankan
+      app:
+        condition: service_healthy
+    volumes:
+      # Volume storage yang sama dengan app: file upload (untuk dibackup) & hasil backup (untuk didownload)
+      - app-storage:/var/www/html/storage
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - internal
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
   db:
     image: mysql:8.0
     container_name: sistem-pakar-jambu-db
