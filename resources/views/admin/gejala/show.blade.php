@@ -55,7 +55,7 @@
                     <tr>
                         <th>Foto</th>
                         <td>
-                            <a href="{{ asset($gejala->media_url) }}" target="_blank">{{ $gejala->media_url }}</a>
+                            <a href="{{ asset($gejala->media_url) }}" target="_blank" rel="noopener">{{ basename($gejala->media_url) }}</a>
                         </td>
                     </tr>
                 @endif

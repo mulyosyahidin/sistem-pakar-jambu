@@ -47,7 +47,7 @@
                     <tr>
                         <th>Foto</th>
                         <td>
-                            <a href="{{ asset($hama->foto) }}" target="_blank">{{ $hama->foto }}</a>
+                            <a href="{{ asset($hama->foto) }}" target="_blank" rel="noopener">{{ basename($hama->foto) }}</a>
                         </td>
                     </tr>
                 @endif
