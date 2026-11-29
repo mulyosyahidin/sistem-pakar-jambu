@@ -119,6 +119,11 @@ COPY --from=builder /var/www/html /var/www/html
 # Set working directory
 WORKDIR /var/www/html
 
+# Simpan salinan folder public dari image. Folder public di container di-mount dari named volume
+# (dipakai bersama nginx), dan Docker hanya mengisi volume itu saat pertama kali dibuat. Salinan ini
+# disinkronkan ke volume oleh entrypoint setiap container app start, supaya asset baru ikut ter-deploy.
+RUN cp -a /var/www/html/public /var/www/html/public-dist
+
 # Ensure correct permissions
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache

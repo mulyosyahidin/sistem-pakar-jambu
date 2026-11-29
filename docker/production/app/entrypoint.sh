@@ -15,6 +15,13 @@ rm -rf /var/www/html/storage-init
 
 # Run tasks only for the main app container
 if [ "$1" = "php-fpm" ]; then
+  # Sinkronkan folder public dari image ke volume app-public (dipakai bersama nginx).
+  # Tanpa ini, volume tetap berisi asset dari deploy pertama dan file baru di public/ menjadi 404.
+  if [ -d /var/www/html/public-dist ]; then
+    echo "Syncing public assets..."
+    cp -a /var/www/html/public-dist/. /var/www/html/public/
+  fi
+
   # Run Laravel migrations
   echo "Running migrations..."
   php artisan migrate --force
