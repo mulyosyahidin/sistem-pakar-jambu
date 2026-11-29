@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Concerns\ValidatesKode;
 use App\Http\Controllers\Controller;
 use App\Models\Hama;
 use App\Services\FileService;
@@ -9,6 +10,8 @@ use Illuminate\Http\Request;
 
 class HamaController extends Controller
 {
+    use ValidatesKode;
+
     /**
      * Display a listing of the resource.
      */
@@ -24,7 +27,9 @@ class HamaController extends Controller
      */
     public function create()
     {
-        return view('admin.hama.create');
+        $nomorBerikutnya = Hama::formatNomor(Hama::nomorBerikutnya());
+
+        return view('admin.hama.create', compact('nomorBerikutnya'));
     }
 
     /**
@@ -32,12 +37,14 @@ class HamaController extends Controller
      */
     public function store(Request $request)
     {
+        $this->susunKode($request, Hama::class);
+
         $request->validate([
-            'kode' => 'required|string|max:4|unique:hama,kode',
+            ...$this->aturanKode(Hama::class),
             'nama' => 'required|string|unique:hama,nama',
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|max:2048',
-        ]);
+        ], $this->pesanKode(Hama::class, 'hama'));
 
         $hama = Hama::create($request->all());
 
@@ -77,11 +84,13 @@ class HamaController extends Controller
      */
     public function update(Request $request, Hama $hama)
     {
+        $this->susunKode($request, Hama::class);
+
         $request->validate([
-            'kode' => 'required|string|max:4|unique:hama,kode,'.$hama->id,
+            ...$this->aturanKode(Hama::class, $hama),
             'nama' => 'required|string|unique:hama,nama,'.$hama->id,
             'foto' => 'nullable|image|max:2048',
-        ]);
+        ], $this->pesanKode(Hama::class, 'hama'));
 
         $hama->update($request->all());
 

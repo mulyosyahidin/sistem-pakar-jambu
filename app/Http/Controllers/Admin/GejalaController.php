@@ -2,21 +2,23 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Concerns\ValidatesKode;
 use App\Http\Controllers\Controller;
 use App\Models\Gejala;
 use App\Models\Kategori_gejala;
 use App\Services\FileService;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class GejalaController extends Controller
 {
+    use ValidatesKode;
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $data = Gejala::with('kategori')->orderBy('kode')->get();
+        $data = Gejala::with('kategori')->orderByRaw('LENGTH(kode), kode')->get();
 
         return view('admin.gejala.index', compact('data'));
     }
@@ -37,17 +39,17 @@ class GejalaController extends Controller
      */
     public function store(Request $request)
     {
-        $this->susunKode($request);
+        $this->susunKode($request, Gejala::class);
 
         $request->validate([
-            ...$this->aturanKode(),
+            ...$this->aturanKode(Gejala::class),
             'nama' => 'required|string|unique:gejala,nama',
             'bobot' => 'nullable|numeric',
             'id_kategori' => 'nullable|exists:kategori_gejala,id',
             'media_type' => 'nullable|in:image,video',
             'media_url' => 'nullable|url',
             'media_file' => 'nullable|file|image|mimes:jpg,jpeg,png,webp|max:4096',
-        ], $this->pesanKode(), $this->atributKode());
+        ], $this->pesanKode(Gejala::class, 'gejala'));
 
         $gejala = Gejala::create($request->all());
 
@@ -78,10 +80,8 @@ class GejalaController extends Controller
     public function edit(Gejala $gejala)
     {
         $kategori = Kategori_gejala::orderBy('nama')->get();
-        $nomor = Gejala::nomorDariKode($gejala->kode);
-        $nomorSaatIni = $nomor !== null ? Gejala::formatNomor($nomor) : '';
 
-        return view('admin.gejala.edit', compact('gejala', 'kategori', 'nomorSaatIni'));
+        return view('admin.gejala.edit', compact('gejala', 'kategori'));
     }
 
     /**
@@ -89,17 +89,17 @@ class GejalaController extends Controller
      */
     public function update(Request $request, Gejala $gejala)
     {
-        $this->susunKode($request);
+        $this->susunKode($request, Gejala::class);
 
         $request->validate([
-            ...$this->aturanKode($gejala),
+            ...$this->aturanKode(Gejala::class, $gejala),
             'nama' => 'required|string|unique:gejala,nama,'.$gejala->id,
             'bobot' => 'nullable|numeric',
             'id_kategori' => 'nullable|exists:kategori_gejala,id',
             'media_type' => 'nullable|in:image,video',
             'media_url' => 'nullable|url',
             'media_file' => 'nullable|file|image|mimes:jpg,jpeg,png,webp|max:4096',
-        ], $this->pesanKode(), $this->atributKode());
+        ], $this->pesanKode(Gejala::class, 'gejala'));
 
         $tipeMedia = $request->media_type;
 
@@ -154,54 +154,5 @@ class GejalaController extends Controller
         return redirect()
             ->route('admin.gejala.index')
             ->withSuccess('Berhasil menghapus data gejala');
-    }
-
-    /**
-     * Susun kode gejala dari input nomor (awalan "G" + nomor 2 digit)
-     */
-    private function susunKode(Request $request): void
-    {
-        $nomor = trim((string) $request->input('nomor'));
-
-        $request->merge([
-            'nomor' => $nomor,
-            'kode' => ctype_digit($nomor) ? Gejala::formatKode((int) $nomor) : null,
-        ]);
-    }
-
-    /**
-     * Aturan validasi nomor & kode gejala
-     */
-    private function aturanKode(?Gejala $gejala = null): array
-    {
-        return [
-            'nomor' => ['bail', 'required', 'numeric', 'digits_between:1,3', 'min:1'],
-            'kode' => [
-                'required',
-                'string',
-                'max:4',
-                'regex:/^'.Gejala::KODE_PREFIX.'\d{2,3}$/',
-                Rule::unique('gejala', 'kode')->ignore($gejala?->id),
-            ],
-        ];
-    }
-
-    private function pesanKode(): array
-    {
-        return [
-            'nomor.required' => 'Nomor gejala wajib diisi.',
-            'nomor.numeric' => 'Nomor gejala hanya boleh berisi angka.',
-            'nomor.digits_between' => 'Nomor gejala harus berupa angka 1 sampai 3 digit.',
-            'nomor.min' => 'Nomor gejala minimal 1.',
-            'kode.required' => 'Kode gejala tidak valid.',
-            'kode.regex' => 'Kode gejala harus diawali "'.Gejala::KODE_PREFIX.'" diikuti nomor, contoh: '.Gejala::formatKode(1).'.',
-            'kode.max' => 'Kode gejala maksimal 4 karakter.',
-            'kode.unique' => 'Kode :input sudah digunakan oleh gejala lain.',
-        ];
-    }
-
-    private function atributKode(): array
-    {
-        return ['nomor' => 'nomor gejala', 'kode' => 'kode gejala'];
     }
 }

@@ -47,17 +47,10 @@
 
             <div class="row align-items-center mt-5">
                 <div class="col-md-2">
-                    <label class="form-label">Kode</label>
+                    <label class="form-label" for="nomor">Kode</label>
                 </div>
                 <div class="col-md-8 col-xl-5">
-                    <div class="">
-                        <input type="text" name="kode" value="{{ old('kode') }}"
-                               class="form-control @error('kode') is-invalid @enderror" required>
-
-                        @error('kode')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
+                    <x-input-kode :prefix="\App\Models\Hama::KODE_PREFIX" :value="$nomorBerikutnya" />
                 </div>
             </div>
 

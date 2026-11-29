@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasKode;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Hama extends Model
 {
-    use HasFactory;
+    use HasFactory, HasKode;
 
     /**
      * Tabel yang digunakan model
@@ -35,6 +36,11 @@ class Hama extends Model
         'deskripsi',
         'foto',
     ];
+
+    /**
+     * Awalan kode hama, contoh: H01
+     */
+    public const KODE_PREFIX = 'H';
 
     /**
      * Relasi many-to-many ke model Solusi
