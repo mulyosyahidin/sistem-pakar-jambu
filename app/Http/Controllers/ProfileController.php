@@ -26,20 +26,33 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill($request->safe()->only(['name', 'email']));
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        // Password hanya diganti jika diisi (di-hash otomatis lewat cast 'hashed' pada model User)
+        if ($request->filled('password')) {
+            $user->password = $request->validated('password');
+        }
+
+        $user->save();
 
         $profilePicture = FileService::upload('file');
 
         if ($profilePicture) {
-            $request->user()->update([
+            $fotoLama = $user->profile_picture;
+
+            $user->update([
                 'profile_picture' => $profilePicture['file_path'],
             ]);
+
+            if ($fotoLama) {
+                FileService::delete($fotoLama);
+            }
         }
 
         return Redirect::route('profil.edit')->with('success', 'Berhasil memperbarui profil');

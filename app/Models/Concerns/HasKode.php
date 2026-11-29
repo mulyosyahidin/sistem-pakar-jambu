@@ -2,6 +2,8 @@
 
 namespace App\Models\Concerns;
 
+use Illuminate\Database\Eloquent\Builder;
+
 /**
  * Kode berawalan huruf + nomor urut, contoh: G01, H05.
  *
@@ -9,6 +11,14 @@ namespace App\Models\Concerns;
  */
 trait HasKode
 {
+    /**
+     * Urutkan berdasarkan kode secara natural (G2 sebelum G10, G99 sebelum G100)
+     */
+    public function scopeUrutKode(Builder $query): Builder
+    {
+        return $query->orderByRaw('LENGTH(kode), kode');
+    }
+
     /**
      * Nomor berikutnya: nomor terbesar yang sudah ada + 1
      */

@@ -34,7 +34,7 @@
                         <td class="text-xs">{{ $item->nama }}</td>
                         <td>{{ $item->kode }}</td>
                         <td>
-                            @foreach ($item->gejala->sortBy('kode') as $gejala)
+                            @foreach ($item->gejala->sortBy('kode', SORT_NATURAL) as $gejala)
                                 <span
                                     class="btn btn-neutral btn-xs me-1 rounded-pill badge-gejala">{{ $gejala->kode }}</span>
                             @endforeach

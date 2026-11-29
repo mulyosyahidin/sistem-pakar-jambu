@@ -98,6 +98,10 @@
                                 @endif
                             </div>
                         </div>
+
+                        @error('file')
+                        <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
                     </div>
                 </div>
             </div>

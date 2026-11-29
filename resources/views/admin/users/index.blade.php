@@ -77,7 +77,7 @@
 
                 Swal.fire({
                     title: 'Apakah Anda yakin?',
-                    text: 'Data yang dihapus tidak dapat dikembalikan!',
+                    text: 'Seluruh riwayat diagnosa user ini juga akan ikut terhapus. Data yang dihapus tidak dapat dikembalikan!',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonText: 'Hapus',

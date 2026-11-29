@@ -81,7 +81,7 @@
                                                 @elseif ($data->media_type == 'video')
                                                     <iframe width="100%" height="350"
                                                             style="border-top-left-radius: 8px; border-top-right-radius: 8px;"
-                                                            src="https://www.youtube.com/embed/{{ getYoutubeVideId($data->media_url) }}"
+                                                            src="https://www.youtube.com/embed/{{ getYoutubeVideoId($data->media_url) }}"
                                                             title="YouTube video player" frameborder="0"
                                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                                             allowfullscreen></iframe>

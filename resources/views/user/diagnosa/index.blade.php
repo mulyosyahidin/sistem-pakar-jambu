@@ -37,7 +37,7 @@
                             </div>
                         </td>
                         <td class="text-xs">{{ $item->created_at->translatedFormat('l, d M Y H:i') }}</td>
-                        <td>{{ $item->hama->nama }}</td>
+                        <td>{{ $item->nama_hama }}</td>
                         <td>{{ $item->persentase }}%</td>
                         <td class="text-end">
                             <a href="{{ route('user.diagnosa.show', $item) }}" class="btn btn-xs btn-success text-white">

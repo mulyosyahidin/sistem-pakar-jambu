@@ -7,6 +7,7 @@ use App\Models\Diagnosa;
 use App\Models\Gejala;
 use App\Services\DiagnosaService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DiagnosaController extends Controller
 {
@@ -19,7 +20,7 @@ class DiagnosaController extends Controller
 
     public function create()
     {
-        $gejala = Gejala::with('kategori')->orderBy('kode')->get();
+        $gejala = Gejala::with('kategori')->urutKode()->get();
 
         $gejala = $gejala->groupBy('id_kategori')->map(function ($item, $key) {
             if ($key == null) {
@@ -46,18 +47,30 @@ class DiagnosaController extends Controller
             'id_gejala.*' => 'required|exists:gejala,id',
         ]);
 
-        $diagnosa = Diagnosa::create([
-            'user_id' => auth()->id(),
-        ]);
-        $diagnosa->gejala()->attach($request->id_gejala);
+        $diagnosa = DB::transaction(function () use ($request) {
+            $diagnosa = Diagnosa::create([
+                'user_id' => auth()->id(),
+            ]);
+            $diagnosa->gejala()->attach($request->id_gejala);
 
-        $diagnosaService = new DiagnosaService($diagnosa);
-        $hasilDiagnosa = $diagnosaService->hamaTertinggi();
+            // Hama dengan persentase > 0, sudah urut dari yang tertinggi
+            $hasilHama = (new DiagnosaService($diagnosa))->hamaDenganPersentase();
+            $hamaTertinggi = $hasilHama[0] ?? null;
 
-        $diagnosa->update([
-            'id_hama' => $hasilDiagnosa['hama']['id'],
-            'persentase' => $hasilDiagnosa['cf_kombinasi']['persentase'],
-        ]);
+            $diagnosa->update([
+                'id_hama' => $hamaTertinggi['hama']->id ?? null,
+                'persentase' => $hamaTertinggi['persentase'] ?? 0,
+                // Snapshot hasil, supaya riwayat tidak berubah saat data pakar diubah
+                'hasil' => collect($hasilHama)->map(fn ($item) => [
+                    'id_hama' => $item['hama']->id,
+                    'kode' => $item['hama']->kode,
+                    'nama' => $item['hama']->nama,
+                    'persentase' => $item['persentase'],
+                ])->all(),
+            ]);
+
+            return $diagnosa;
+        });
 
         return redirect()
             ->route('user.diagnosa.show', $diagnosa->id)
@@ -66,18 +79,30 @@ class DiagnosaController extends Controller
 
     public function show(Diagnosa $diagnosa)
     {
+        $this->pastikanMilikUser($diagnosa);
+
         $diagnosa->load('gejala', 'hama');
-        $hasilHama = (new DiagnosaService($diagnosa))->hamaDenganPersentase();
+        $hasilHama = $diagnosa->hasilHama();
 
         return view('user.diagnosa.show', compact('diagnosa', 'hasilHama'));
     }
 
     public function destroy(Diagnosa $diagnosa)
     {
+        $this->pastikanMilikUser($diagnosa);
+
         $diagnosa->delete();
 
         return redirect()
             ->route('user.diagnosa.index')
             ->withSuccess('Berhasil menghapus diagnosa');
+    }
+
+    /**
+     * User hanya boleh mengakses diagnosa miliknya sendiri
+     */
+    private function pastikanMilikUser(Diagnosa $diagnosa): void
+    {
+        abort_if((int) $diagnosa->user_id !== (int) auth()->id(), 404);
     }
 }

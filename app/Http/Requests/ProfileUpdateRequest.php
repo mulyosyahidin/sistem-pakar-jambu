@@ -18,6 +18,21 @@ class ProfileUpdateRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($this->user()->id)],
+            'password' => ['nullable', 'string', 'min:8'],
+            'file' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ];
+    }
+
+    /**
+     * Pesan validasi kustom
+     */
+    public function messages(): array
+    {
+        return [
+            'password.min' => 'Password minimal :min karakter.',
+            'file.image' => 'Foto profil harus berupa gambar.',
+            'file.mimes' => 'Foto profil harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'file.max' => 'Ukuran foto profil maksimal 2 MB.',
         ];
     }
 }

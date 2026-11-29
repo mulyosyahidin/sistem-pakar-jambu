@@ -44,14 +44,14 @@ class DiagnosaService
     public function hitung(): array
     {
         $gejalaDiagnosa = $this->diagnosa->gejala()->get()->sortByDesc('bobot');
-        $dataHama = Hama::with(['gejala', 'solusi'])->orderBy('kode')->get();
+        $dataHama = Hama::with(['gejala', 'solusi'])->urutKode()->get();
         $matrixNilaiCf = $this->matrixNilaiCf();
 
         $data = [];
 
         $i = 0;
         foreach ($dataHama as $hama) {
-            $gejalaHama = $hama->gejala()->get()->sortBy('kode');
+            $gejalaHama = $hama->gejala()->get()->sortBy('kode', SORT_NATURAL);
 
             /**
              * Membuat rule
@@ -199,34 +199,21 @@ class DiagnosaService
              * Menghitung nilai CFR terkombinasi
              *
              * CFR terkombinasi = CFR1 + CFR2 * (1 - CFR1)
-             * Hasilnya kemudian diambil nilai terakhirnya sebagai hasil diagnosa
+             * Hasil terakhir dari penggabungan seluruh CFR dijadikan hasil diagnosa.
+             * Jika hama hanya memiliki 1 gejala, hasilnya adalah CFR gejala tersebut.
+             * Jika hama tidak memiliki gejala, hasilnya 0.
              *
              * @var array
              */
             $cfKombinasi = [];
-            $j = 0;
-            $n = $gejalaHama->count();
+            $daftarCfr = array_map(fn ($item) => $item['nilai']['cfr'], $nilaiCf);
+            $hasilCf = $daftarCfr[0] ?? 0;
 
-            $_current = 0;
-            $_next = 0;
+            for ($k = 1; $k < count($daftarCfr); $k++) {
+                $hasilCf = $hasilCf + $daftarCfr[$k] * (1 - $hasilCf);
 
-            foreach ($gejalaHama as $gejala) {
-                if ($j != ($n - 1)) {
-                    if ($j == 0) {
-                        $_current = $nilaiCf[$j]['nilai']['cfr'];
-                        $_next = $nilaiCf[$j + 1]['nilai']['cfr'];
-                    } else {
-                        $_next = $nilaiCf[$j + 1]['nilai']['cfr'];
-                    }
-
-                    $nilai = $_current + $_next * (1 - $_current);
-                    $_current = $nilai;
-
-                    // Menambahkan nilai CFR terkombinasi ke array
-                    $cfKombinasi[] = $nilai;
-                }
-
-                $j++;
+                // Menambahkan nilai CFR terkombinasi ke array
+                $cfKombinasi[] = $hasilCf;
             }
 
             $data[$i] = [
@@ -240,8 +227,8 @@ class DiagnosaService
                 'bobot' => $nilaiCf,
                 'cf_kombinasi' => [
                     'steps' => $cfKombinasi,
-                    'result' => end($cfKombinasi),
-                    'persentase' => numberFormat(end($cfKombinasi) * 100, 2),
+                    'result' => $hasilCf,
+                    'persentase' => numberFormat($hasilCf * 100, 2),
                 ],
                 '_nurItems' => array_column($vur, 'nilai'),
                 '_nurDivider' => count($vur),
@@ -256,14 +243,16 @@ class DiagnosaService
 
     /**
      * Mengambil hama tertinggi
+     *
+     * Mengembalikan null jika tidak ada hama dengan nilai keyakinan lebih dari 0
+     * (gejala yang dipilih tidak cocok dengan hama mana pun, atau data hama kosong).
      */
-    public function hamaTertinggi(): array
+    public function hamaTertinggi(): ?array
     {
-        $hasilPerhitungan = $this->hitung();
-
-        $hamaTertinggi = collect($hasilPerhitungan)->sortByDesc('cf_kombinasi.result')->first();
-
-        return $hamaTertinggi;
+        return collect($this->hitung())
+            ->filter(fn ($hasil) => (float) $hasil['cf_kombinasi']['result'] > 0)
+            ->sortByDesc('cf_kombinasi.result')
+            ->first();
     }
 
     /**
@@ -292,8 +281,8 @@ class DiagnosaService
     {
         $data = [];
 
-        $dataGejala = Gejala::orderBy('kode')->get();
-        $dataHama = Hama::with('gejala')->orderBy('kode')->get();
+        $dataGejala = Gejala::urutKode()->get();
+        $dataHama = Hama::with('gejala')->urutKode()->get();
 
         foreach ($dataGejala as $gejala) {
             $data[$gejala->kode] = [];

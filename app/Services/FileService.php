@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class FileService
 {
@@ -18,7 +19,11 @@ class FileService
                 $year = date('Y');
                 $month = date('m');
 
-                $fileName = time().'_'.$file->getClientOriginalName();
+                // Nama file dibersihkan & ekstensi diambil dari isi file (bukan dari nama asli),
+                // supaya file seperti "shell.php" tidak tersimpan dengan ekstensi berbahaya
+                $namaAsli = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) ?: 'file';
+                $ekstensi = $file->guessExtension() ?: 'bin';
+                $fileName = time().'_'.$namaAsli.'.'.$ekstensi;
 
                 $path = "{$year}/{$month}";
                 

@@ -18,7 +18,7 @@ class GejalaController extends Controller
      */
     public function index()
     {
-        $data = Gejala::with('kategori')->orderByRaw('LENGTH(kode), kode')->get();
+        $data = Gejala::with('kategori')->urutKode()->get();
 
         return view('admin.gejala.index', compact('data'));
     }
@@ -44,12 +44,17 @@ class GejalaController extends Controller
         $request->validate([
             ...$this->aturanKode(Gejala::class),
             'nama' => 'required|string|unique:gejala,nama',
-            'bobot' => 'nullable|numeric',
+            'bobot' => 'required|numeric|between:0,1',
             'id_kategori' => 'nullable|exists:kategori_gejala,id',
             'media_type' => 'nullable|in:image,video',
             'media_url' => 'nullable|url',
             'media_file' => 'nullable|file|image|mimes:jpg,jpeg,png,webp|max:4096',
-        ], $this->pesanKode(Gejala::class, 'gejala'));
+        ], [
+            ...$this->pesanKode(Gejala::class, 'gejala'),
+            'bobot.required' => 'Bobot wajib diisi.',
+            'bobot.numeric' => 'Bobot harus berupa angka, contoh: 0.8',
+            'bobot.between' => 'Bobot harus bernilai antara 0 sampai 1.',
+        ]);
 
         $gejala = Gejala::create($request->all());
 
@@ -94,12 +99,17 @@ class GejalaController extends Controller
         $request->validate([
             ...$this->aturanKode(Gejala::class, $gejala),
             'nama' => 'required|string|unique:gejala,nama,'.$gejala->id,
-            'bobot' => 'nullable|numeric',
+            'bobot' => 'required|numeric|between:0,1',
             'id_kategori' => 'nullable|exists:kategori_gejala,id',
             'media_type' => 'nullable|in:image,video',
             'media_url' => 'nullable|url',
             'media_file' => 'nullable|file|image|mimes:jpg,jpeg,png,webp|max:4096',
-        ], $this->pesanKode(Gejala::class, 'gejala'));
+        ], [
+            ...$this->pesanKode(Gejala::class, 'gejala'),
+            'bobot.required' => 'Bobot wajib diisi.',
+            'bobot.numeric' => 'Bobot harus berupa angka, contoh: 0.8',
+            'bobot.between' => 'Bobot harus bernilai antara 0 sampai 1.',
+        ]);
 
         $tipeMedia = $request->media_type;
 

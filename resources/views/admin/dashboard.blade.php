@@ -92,15 +92,15 @@
                                             <div class="d-flex justify-content-start gap-3">
                                                 <div
                                                     class="icon icon-shape rounded-circle icon-sm flex-none w-rem-10 h-rem-10 text-sm bg-primary bg-opacity-25 text-primary">
-                                                    @if($item->hama->foto)
-                                                        <img src="{{ asset($item->hama->foto) }}" alt="">
+                                                    @if($item->hama?->foto)
+                                                        <img src="{{ asset($item->hama?->foto) }}" alt="">
                                                     @else
                                                         <i class="bi bi-command"></i>
                                                     @endif
                                                 </div>
                                                 <div class="">
                                                 <span
-                                                    class="d-block text-heading text-sm fw-semibold">{{ $item->hama->nama }}</span>
+                                                    class="d-block text-heading text-sm fw-semibold">{{ $item->nama_hama }}</span>
                                                     <span
                                                         class="d-none d-sm-block text-muted text-xs">{{ $item->created_at->translatedFormat('d M Y') }}</span>
                                                 </div>

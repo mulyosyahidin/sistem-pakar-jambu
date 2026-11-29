@@ -59,7 +59,7 @@
 
                                 <div>
                                     <h6 class="progress-text mb-1 d-block">{{ $diagnosa->created_at->translatedFormat('l, d M Y H:i') }}</h6>
-                                    <p class="text-muted text-xs">{{ $diagnosa->hama->nama }}</p>
+                                    <p class="text-muted text-xs">{{ $diagnosa->nama_hama }}</p>
                                 </div>
                             </div>
                         </div>

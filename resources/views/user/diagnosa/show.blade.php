@@ -63,6 +63,11 @@
                     </div>
                 </div>
 
+                @if (count($hasilHama) === 0)
+                    <p class="text-muted text-sm mb-0">
+                        Tidak ada hama yang teridentifikasi dari gejala yang dipilih.
+                    </p>
+                @else
                 <ul class="nav nav-tabs" role="tablist">
                     @foreach ($hasilHama as $hasil)
                         <li class="nav-item" role="presentation">
@@ -74,7 +79,7 @@
                                     role="tab"
                                     aria-controls="hama-{{ $loop->index }}"
                                     aria-selected="{{ $loop->first ? 'true' : 'false' }}">
-                                {{ $hasil['hama']->nama }}
+                                {{ $hasil['nama'] }}
                                 <span class="badge bg-secondary ms-2">{{ $loop->iteration }}</span>
                             </button>
                         </li>
@@ -91,7 +96,7 @@
                                 <table class="table table-condensed table-hover mb-5">
                                     <tr>
                                         <th>Hama</th>
-                                        <td><b>{{ $hasil['hama']->nama }}</b></td>
+                                        <td><b>{{ $hasil['nama'] }}</b></td>
                                     </tr>
                                     <tr>
                                         <th>Persentase</th>
@@ -102,7 +107,7 @@
 
                             <h6 class="mb-4">Solusi Penanganan</h6>
                             <div class="vstack gap-4">
-                                @forelse ($hasil['hama']->solusi as $solusi)
+                                @forelse ($hasil['hama']?->solusi ?? [] as $solusi)
                                     <div class="d-flex align-items-start gap-3">
                                         <span class="badge bg-info">{{ $loop->iteration }}</span>
                                         <p class="text-muted text-xs mb-0">{{ $solusi->solusi }}</p>
@@ -114,6 +119,7 @@
                         </div>
                     @endforeach
                 </div>
+                @endif
             </div>
         </div>
     </main>

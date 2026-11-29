@@ -14,10 +14,10 @@ class BasisPengetahuanController extends Controller
      */
     public function index()
     {
-        $hama = Hama::with('gejala')->orderByRaw('LENGTH(kode), kode')->get();
+        $hama = Hama::with('gejala')->urutKode()->get();
 
-        $dataGejala = Gejala::orderBy('kode')->get();
-        $dataHama = Hama::orderByRaw('LENGTH(kode), kode')->get();
+        $dataGejala = Gejala::urutKode()->get();
+        $dataHama = Hama::urutKode()->get();
 
         return view('admin.basis-pengetahuan.index', compact('hama', 'dataGejala', 'dataHama'));
     }
@@ -29,7 +29,7 @@ class BasisPengetahuanController extends Controller
      */
     public function edit(Hama $hama)
     {
-        $gejala = Gejala::orderBy('kode')->get();
+        $gejala = Gejala::urutKode()->get();
         $gejalaHama = $hama->gejala->pluck('id')->toArray();
 
         return view('admin.basis-pengetahuan.edit', compact('gejala', 'hama', 'gejalaHama'));
@@ -42,9 +42,10 @@ class BasisPengetahuanController extends Controller
     {
         $request->validate([
             'gejala' => 'nullable|array',
+            'gejala.*' => 'integer|exists:gejala,id',
         ]);
 
-        $hama->gejala()->sync($request->gejala);
+        $hama->gejala()->sync($request->gejala ?? []);
 
         return redirect()
             ->route('admin.basis-pengetahuan.index')

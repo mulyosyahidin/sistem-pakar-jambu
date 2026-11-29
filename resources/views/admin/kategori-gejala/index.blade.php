@@ -81,7 +81,7 @@
 
                 Swal.fire({
                     title: 'Apakah Anda yakin?',
-                    text: 'Data yang dihapus tidak dapat dikembalikan!',
+                    text: 'Gejala pada kategori ini tidak ikut terhapus dan akan masuk ke kelompok Lainnya.',
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonText: 'Hapus',

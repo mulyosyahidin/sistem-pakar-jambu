@@ -66,7 +66,7 @@ if (! function_exists('getYoutubeVideoId')) {
     /**
      * Get youtube video id from youtube url
      */
-    function getYoutubeVideId($url): string
+    function getYoutubeVideoId($url): string
     {
         $videoId = '';
 

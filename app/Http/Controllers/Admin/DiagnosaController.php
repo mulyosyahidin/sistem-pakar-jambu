@@ -22,7 +22,7 @@ class DiagnosaController extends Controller
         $diagnosa->loadCount('gejala');
 
         $diagnosaService = new DiagnosaService($diagnosa);
-        $dataHama = Hama::with('gejala')->orderBy('kode')->get();
+        $dataHama = Hama::with('gejala')->urutKode()->get();
 
         return view('admin.diagnosa.show', compact('diagnosa', 'dataHama', 'diagnosaService'));
     }

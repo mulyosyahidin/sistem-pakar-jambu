@@ -32,7 +32,7 @@
                         </td>
                         <td class="text-xs">{{ $item->user->name }}</td>
                         <td class="text-xs">{{ $item->created_at->translatedFormat('d F Y H:i') }}</td>
-                        <td class="text-xs">{{ $item->hama->nama }}</td>
+                        <td class="text-xs">{{ $item->nama_hama }}</td>
                         <td class="text-xs">{{ $item->persentase }}%</td>
                         <td>{{ $item->kode }}</td>
                         <td class="text-end">

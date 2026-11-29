@@ -14,7 +14,7 @@ class SolusiHamaController extends Controller
      */
     public function edit(Hama $hama)
     {
-        $solusi = Solusi::orderBy('kode')->get();
+        $solusi = Solusi::urutKode()->get();
         $solusiHama = $hama->solusi->pluck('id')->toArray();
 
         return view('admin.solusi-hama.edit', compact('hama', 'solusi', 'solusiHama'));
@@ -27,9 +27,10 @@ class SolusiHamaController extends Controller
     {
         $request->validate([
             'solusi' => 'nullable|array',
+            'solusi.*' => 'integer|exists:solusi,id',
         ]);
 
-        $hama->solusi()->sync($request->solusi);
+        $hama->solusi()->sync($request->solusi ?? []);
 
         return redirect()
             ->route('admin.hama.show', $hama)

@@ -17,7 +17,7 @@ class SolusiController extends Controller
      */
     public function index()
     {
-        $data = Solusi::orderByRaw('LENGTH(kode), kode')->get();
+        $data = Solusi::urutKode()->get();
 
         return view('admin.solusi.index', compact('data'));
     }

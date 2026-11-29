@@ -10,9 +10,8 @@ class DashboardController extends Controller
     public function index()
     {
         $diagnosa = auth()->user()->diagnosa()->with('hama')->get();
-        $penyakitTerdiagnosa = $diagnosa->map(function ($item) {
-            return $item->hama->nama;
-        })->unique();
+        // Diagnosa tanpa hama (tidak teridentifikasi / hama sudah dihapus) tidak dihitung
+        $penyakitTerdiagnosa = $diagnosa->pluck('id_hama')->filter()->unique();
 
         $count = [
             'diagnosa' => auth()->user()->diagnosa()->count(),

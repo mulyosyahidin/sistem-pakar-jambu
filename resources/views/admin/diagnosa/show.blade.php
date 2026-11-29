@@ -29,13 +29,19 @@
                 </tr>
                 <tr>
                     <th>Hasil Diagnosa</th>
-                    <td><b>{{ $diagnosa->hama->nama }}</b></td>
+                    <td><b>{{ $diagnosa->nama_hama }}</b></td>
                 </tr>
                 <tr>
                     <th>Persentase</th>
                     <td><b>{{ $diagnosa->persentase }}%</b></td>
                 </tr>
             </table>
+        </div>
+
+        <div class="alert alert-info text-sm mt-4 mb-0" role="alert">
+            Hasil diagnosa dan persentase di atas adalah hasil saat diagnosa dibuat. Detail perhitungan di bawah
+            dihitung ulang menggunakan bobot gejala dan basis pengetahuan saat ini, sehingga bisa berbeda
+            jika data pakar sudah diubah.
         </div>
 
         <div class="card border-0 border-xxl h-md-100 mt-5">
