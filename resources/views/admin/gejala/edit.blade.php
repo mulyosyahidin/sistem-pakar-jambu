@@ -12,7 +12,7 @@
                     <div class="col">
                         <div class="d-flex align-items-center gap-4">
                             <div>
-                                <a href="{{ route('admin.gejala.index') }}" class="btn-close text-xs"></a>
+                                <a href="{{ route('admin.gejala.show', $gejala) }}" class="btn-close text-xs"></a>
                             </div>
                             <div class="vr opacity-20 my-1"></div>
                             <h1 class="h4 ls-tight">Edit Gejala</h1>
