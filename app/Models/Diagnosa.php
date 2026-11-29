@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\UserRole;
 use App\Services\DiagnosaService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,6 +36,50 @@ class Diagnosa extends Model
     protected $casts = [
         'hasil' => 'array',
     ];
+
+    /**
+     * Hanya diagnosa yang dibuat oleh akun dengan role user (diagnosa uji coba admin tidak dihitung)
+     */
+    public function scopeOlehUser(Builder $query): Builder
+    {
+        return $query->whereHas('user', fn ($q) => $q->where('role', UserRole::USER->value));
+    }
+
+    /**
+     * Diagnosa yang tidak menemukan hama sama sekali (gejala tidak cocok dengan hama mana pun).
+     * Diagnosa yang hamanya sudah dihapus tidak termasuk, karena snapshot hasilnya tidak kosong.
+     */
+    public function scopeTidakTeridentifikasi(Builder $query): Builder
+    {
+        return $query->whereNull('id_hama')->whereJsonLength('hasil', 0);
+    }
+
+    /**
+     * Label tingkat keyakinan dari persentase, supaya mudah dipahami user awam
+     *
+     * @return array{label: string, warna: string}
+     */
+    public static function labelKeyakinan(float|string|null $persentase): array
+    {
+        $persentase = (float) $persentase;
+
+        return match (true) {
+            $persentase >= 80 => ['label' => 'Tinggi', 'warna' => 'success'],
+            $persentase >= 50 => ['label' => 'Sedang', 'warna' => 'warning'],
+            $persentase > 0 => ['label' => 'Rendah', 'warna' => 'danger'],
+            default => ['label' => 'Tidak ada', 'warna' => 'secondary'],
+        };
+    }
+
+    /**
+     * Label keyakinan untuk hasil utama diagnosa ini
+     *
+     * @return array{label: string, warna: string}
+     */
+    public function getKeyakinanAttribute(): array
+    {
+        return static::labelKeyakinan($this->persentase);
+    }
 
     /**
      * Nama hama hasil diagnosa.

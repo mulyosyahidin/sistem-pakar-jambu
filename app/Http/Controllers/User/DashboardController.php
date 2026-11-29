@@ -3,42 +3,39 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
-use Carbon\Carbon;
+use App\Models\Hama;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $diagnosa = auth()->user()->diagnosa()->with('hama')->get();
-        // Diagnosa tanpa hama (tidak teridentifikasi / hama sudah dihapus) tidak dihitung
-        $penyakitTerdiagnosa = $diagnosa->pluck('id_hama')->filter()->unique();
+        $user = auth()->user();
+
+        // Hasil diagnosa terakhir beserta solusinya
+        $diagnosaTerakhir = $user->diagnosa()->with('hama.solusi')->latest()->first();
+
+        // Hama yang pernah terdeteksi + berapa kali (dihitung di database)
+        $jumlahPerHama = $user->diagnosa()
+            ->whereNotNull('id_hama')
+            ->selectRaw('id_hama, COUNT(*) as jumlah')
+            ->groupBy('id_hama')
+            ->pluck('jumlah', 'id_hama');
+
+        $dataHama = Hama::whereIn('id', $jumlahPerHama->keys())->get()->keyBy('id');
+
+        $hamaTerdeteksi = $jumlahPerHama
+            ->filter(fn ($jumlah, $idHama) => $dataHama->has($idHama))
+            ->map(fn ($jumlah, $idHama) => ['hama' => $dataHama[$idHama], 'jumlah' => (int) $jumlah])
+            ->sortByDesc('jumlah')
+            ->values();
 
         $count = [
-            'diagnosa' => auth()->user()->diagnosa()->count(),
-            'penyakit' => $penyakitTerdiagnosa->count(),
+            'diagnosa' => $user->diagnosa()->count(),
+            'hama' => $hamaTerdeteksi->count(),
         ];
 
-        // array of last 7 days
-        $last7Days = collect(range(0, 6))->map(function ($day) {
-            return now()->subDays($day)->format('Y-m-d');
-        })->reverse();
+        $diagnosaTerbaru = $user->diagnosa()->with('hama')->latest()->take(5)->get();
 
-        $diagnosa7HariTerakhir = [];
-        $n = 0;
-
-        foreach ($last7Days as $day) {
-            $diagnosa7HariTerakhir[$n] = [
-                'tanggal' => Carbon::parse($day)->translatedFormat('d M'),
-                'jumlah' => $diagnosa->filter(function ($item) use ($day) {
-                    return $item->created_at->format('Y-m-d') === $day;
-                })->count(),
-            ];
-
-            $n++;
-        }
-
-        $diagnosaTerbaru = $diagnosa->sortByDesc('created_at')->take(5);
-
-        return view('user.dashboard', compact('count', 'diagnosa7HariTerakhir', 'diagnosaTerbaru'));
+        return view('user.dashboard', compact('count', 'diagnosaTerakhir', 'hamaTerdeteksi', 'diagnosaTerbaru'));
     }
 }

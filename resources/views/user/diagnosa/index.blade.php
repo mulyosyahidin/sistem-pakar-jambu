@@ -38,7 +38,12 @@
                         </td>
                         <td class="text-xs">{{ $item->created_at->translatedFormat('l, d M Y H:i') }}</td>
                         <td>{{ $item->nama_hama }}</td>
-                        <td>{{ $item->persentase }}%</td>
+                        <td>
+                            {{ $item->persentase }}%
+                            @if ($item->id_hama)
+                                <span class="badge bg-{{ $item->keyakinan['warna'] }} ms-1">{{ $item->keyakinan['label'] }}</span>
+                            @endif
+                        </td>
                         <td class="text-end">
                             <a href="{{ route('user.diagnosa.show', $item) }}" class="btn btn-xs btn-success text-white">
                                 <i class="bi bi-eye"></i>

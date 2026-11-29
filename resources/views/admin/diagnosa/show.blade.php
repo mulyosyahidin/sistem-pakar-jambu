@@ -322,7 +322,7 @@
                                 </div>
 
                                 <p>
-                                    Berdasarkan hasil perhitungan menggunakan metode VCIRS dan <i>Certainty Factor</i>, penyakit <b>{{ $data['hama']['nama'] }}</b>
+                                    Berdasarkan hasil perhitungan menggunakan metode VCIRS dan <i>Certainty Factor</i>, hama <b>{{ $data['hama']['nama'] }}</b>
                                     menghasilkan nilai {{ $data['cf_kombinasi']['result'] }} atau
                                     {{ $data['cf_kombinasi']['persentase'] }}% keyakinan.
                                 </p>

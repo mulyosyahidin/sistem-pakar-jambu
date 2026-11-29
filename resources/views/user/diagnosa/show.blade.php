@@ -100,7 +100,11 @@
                                     </tr>
                                     <tr>
                                         <th>Persentase</th>
-                                        <td><b>{{ $hasil['persentase'] }}%</b></td>
+                                        <td>
+                                            @php($label = \App\Models\Diagnosa::labelKeyakinan($hasil['persentase']))
+                                            <b>{{ $hasil['persentase'] }}%</b>
+                                            <span class="badge bg-{{ $label['warna'] }} ms-1">Keyakinan {{ $label['label'] }}</span>
+                                        </td>
                                     </tr>
                                 </table>
                             </div>

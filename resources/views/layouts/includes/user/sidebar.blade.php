@@ -53,8 +53,15 @@
 
                 <li class="nav-item my-1">
                     <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('user.diagnosa.*') }}" href="{{ route('user.diagnosa.index') }}">
-                        <i class="bi bi-question-circle-fill"></i>
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
                         <span>Riwayat Diagnosa</span>
+                    </a>
+                </li>
+
+                <li class="nav-item my-1">
+                    <a class="nav-link d-flex align-items-center rounded-pill {{ activeClass('user.hama.*') }}" href="{{ route('user.hama.index') }}">
+                        <i class="bi bi-bug-fill"></i>
+                        <span>Kenali Hama</span>
                     </a>
                 </li>
             </ul>

@@ -33,7 +33,12 @@
                         <td class="text-xs">{{ $item->user->name }}</td>
                         <td class="text-xs">{{ $item->created_at->translatedFormat('d F Y H:i') }}</td>
                         <td class="text-xs">{{ $item->nama_hama }}</td>
-                        <td class="text-xs">{{ $item->persentase }}%</td>
+                        <td class="text-xs">
+                            {{ $item->persentase }}%
+                            @if ($item->id_hama)
+                                <span class="badge bg-{{ $item->keyakinan['warna'] }} ms-1">{{ $item->keyakinan['label'] }}</span>
+                            @endif
+                        </td>
                         <td>{{ $item->kode }}</td>
                         <td class="text-end">
                             <a href="{{ route('admin.diagnosa.show', $item) }}" class="btn btn-xs btn-success text-white">

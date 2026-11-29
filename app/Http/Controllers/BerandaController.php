@@ -10,7 +10,7 @@ class BerandaController extends Controller
     {
         $count = [
             'user' => \App\Models\User::where('role', UserRole::USER->value)->count(),
-            'diagnosa' => \App\Models\Diagnosa::count(),
+            'diagnosa' => \App\Models\Diagnosa::olehUser()->count(),
             'hama' => \App\Models\Hama::count(),
             'gejala' => \App\Models\Gejala::count(),
         ];

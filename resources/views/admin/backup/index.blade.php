@@ -55,7 +55,7 @@
                                     @break
                                 @case(\App\Models\Backup::STATUS_DIPROSES)
                                     <span class="badge bg-info">
-                                        <span class="spinner-border spinner-border-sm me-1" style="width: .7rem; height: .7rem;"></span>
+                                        <i class="bi bi-arrow-repeat me-1"></i>
                                         Diproses
                                     </span>
                                     @break

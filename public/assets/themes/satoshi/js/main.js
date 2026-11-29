@@ -21891,7 +21891,7 @@
         t && new ow().init(t);// Users chart
         let i = document.querySelector("#chart-users");
         i && new oC().init(i);// Users chart
-        let a = document.querySelector("#chart-crypto-price");
+        let a = document.querySelector("#chart-diagnosa");
         a && new ok().init(a);// Spark chart
         let n = document.querySelectorAll("[data-toggle='spark-chart']");
         n && Array.prototype.forEach.call(n, function (e) {

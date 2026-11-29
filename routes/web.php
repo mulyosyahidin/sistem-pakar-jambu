@@ -30,6 +30,8 @@ Route::get('/', [BerandaController::class, 'index'])->name('home');
 Route::group(['middleware' => ['auth', 'role:user'], 'prefix' => 'user', 'as' => 'user.'], function () {
     Route::get('/', [\App\Http\Controllers\User\DashboardController::class, 'index'])->name('dashboard');
     Route::resource('diagnosa', \App\Http\Controllers\User\DiagnosaController::class)->except('edit', 'update');
+    Route::get('/hama', [\App\Http\Controllers\User\HamaController::class, 'index'])->name('hama.index');
+    Route::get('/hama/{hama}', [\App\Http\Controllers\User\HamaController::class, 'show'])->name('hama.show');
 });
 
 Route::group(['middleware' => ['auth', 'role:admin'], 'prefix' => 'admin', 'as' => 'admin.'], function () {
