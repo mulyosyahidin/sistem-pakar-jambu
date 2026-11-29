@@ -30,12 +30,12 @@
         <div class="table-responsive">
             <table class="table table-condensed table-hover">
                 <tr>
-                    <th>Solusi</th>
-                    <td>{{ $solusi->solusi }}</td>
+                    <th class="w-rem-32">Kode</th>
+                    <td>{{ $solusi->kode }}</td>
                 </tr>
                 <tr>
-                    <th>Kode</th>
-                    <td>{{ $solusi->kode }}</td>
+                    <th style="vertical-align: top;">Solusi</th>
+                    <td class="lh-lg" style="white-space: pre-line; overflow-wrap: anywhere;">{{ $solusi->solusi }}</td>
                 </tr>
             </table>
         </div>
