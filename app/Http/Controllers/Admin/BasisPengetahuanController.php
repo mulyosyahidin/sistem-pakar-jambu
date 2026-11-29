@@ -14,12 +14,9 @@ class BasisPengetahuanController extends Controller
      */
     public function index()
     {
-        $hama = Hama::with('gejala')->urutKode()->get();
+        $hama = Hama::with('gejala')->urutKode()->paginate(10);
 
-        $dataGejala = Gejala::urutKode()->get();
-        $dataHama = Hama::urutKode()->get();
-
-        return view('admin.basis-pengetahuan.index', compact('hama', 'dataGejala', 'dataHama'));
+        return view('admin.basis-pengetahuan.index', compact('hama'));
     }
 
     /**

@@ -18,7 +18,7 @@ class GejalaController extends Controller
      */
     public function index()
     {
-        $data = Gejala::with('kategori')->urutKode()->get();
+        $data = Gejala::with('kategori')->urutKode()->paginate(10);
 
         return view('admin.gejala.index', compact('data'));
     }

@@ -14,7 +14,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $data = User::withCount('diagnosa')->where('role', UserRole::USER->value)->get();
+        $data = User::withCount('diagnosa')->where('role', UserRole::USER->value)->latest()->paginate(10);
 
         return view('admin.users.index', compact('data'));
     }

@@ -13,7 +13,7 @@ class KategoriGejalaController extends Controller
      */
     public function index()
     {
-        $data = Kategori_gejala::withCount('gejala')->orderBy('nama')->get();
+        $data = Kategori_gejala::withCount('gejala')->orderBy('nama')->paginate(10);
 
         return view('admin.kategori-gejala.index', compact('data'));
     }

@@ -11,7 +11,7 @@ class DiagnosaController extends Controller
 {
     public function index()
     {
-        $data = Diagnosa::where('user_id', '!=', auth()->id())->with('user', 'hama')->latest()->get();
+        $data = Diagnosa::where('user_id', '!=', auth()->id())->with('user', 'hama')->latest()->paginate(10);
 
         return view('admin.diagnosa.index', compact('data'));
     }

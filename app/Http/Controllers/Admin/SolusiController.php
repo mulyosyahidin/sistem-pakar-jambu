@@ -17,7 +17,7 @@ class SolusiController extends Controller
      */
     public function index()
     {
-        $data = Solusi::urutKode()->get();
+        $data = Solusi::urutKode()->paginate(10);
 
         return view('admin.solusi.index', compact('data'));
     }

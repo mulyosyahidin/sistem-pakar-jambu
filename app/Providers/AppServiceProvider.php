@@ -22,6 +22,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Model::preventLazyLoading(! $this->app->isProduction());
-        Paginator::useBootstrapFour();
+        Paginator::defaultView('vendor.pagination.satoshi');
     }
 }

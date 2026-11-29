@@ -28,7 +28,7 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-3 ps-1">
-                                <div><span class="d-block text-heading fw-bold">{{ $loop->iteration }}</span></div>
+                                <div><span class="d-block text-heading fw-bold">{{ $hama->firstItem() + $loop->index }}</span></div>
                             </div>
                         </td>
                         <td class="text-xs">{{ $item->nama }}</td>
@@ -54,6 +54,8 @@
                 </tbody>
             </table>
         </div>
+
+        {{ $hama->links() }}
     </main>
 @endsection
 

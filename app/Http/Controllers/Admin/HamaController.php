@@ -17,7 +17,7 @@ class HamaController extends Controller
      */
     public function index()
     {
-        $data = Hama::withCount('solusi')->urutKode()->get();
+        $data = Hama::withCount('solusi')->urutKode()->paginate(10);
 
         return view('admin.hama.index', compact('data'));
     }
