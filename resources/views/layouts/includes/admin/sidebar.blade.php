@@ -6,11 +6,12 @@
                 aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <a class="navbar-brand d-inline-block py-lg-1 mb-lg-5" href="{{ route('home') }}">
-            <img src="{{ asset('assets/images/icon.png') }}" class="logo-dark h-rem-8 h-rem-md-10 rounded"
-                 alt="...">
-            <img src="{{ asset('assets/images/icon.png') }}" class="logo-light h-rem-8 h-rem-md-10 rounded"
-                 alt="...">
+        <a class="navbar-brand d-inline-flex align-items-center gap-3 py-lg-1 mb-lg-5" href="{{ route('home') }}">
+            <img src="{{ asset('assets/images/icon.svg') }}" class="h-rem-10 w-rem-10 rounded-circle" alt="Logo Pakar Jambu Kristal">
+            <span class="d-flex flex-column lh-sm">
+                <span class="fw-bolder text-heading">Pakar Jambu</span>
+                <span class="text-xs text-muted fw-semibold">Kristal</span>
+            </span>
         </a>
         <div class="navbar-user d-lg-none">
             <div class="dropdown">

@@ -7,6 +7,10 @@
 
     <title>Buat Password Baru</title>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/icon.svg') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon/favicon-32x32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon/apple-touch-icon.png') }}">
+
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/main.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('assets/themes/satoshi/css/utility.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -19,8 +23,9 @@
     <div
         class="col-md-6 col-lg-5 col-xl-5 position-fixed start-0 top-0 vh-100 overflow-y-hidden d-none d-lg-flex flex-lg-column">
         <div class="p-12 py-xl-10 px-xl-20">
-            <a class="d-block" href="{{ route('home') }}">
-                <img src="{{ asset('assets/images/logo-light.png') }}" class="h-rem-10" alt="...">
+            <a class="d-inline-flex align-items-center gap-3" href="{{ route('home') }}">
+                <img src="{{ asset('assets/images/icon.svg') }}" class="h-rem-10 w-rem-10 rounded-circle" alt="Logo Pakar Jambu Kristal">
+                <span class="h4 fw-bolder text-white mb-0">Pakar Jambu Kristal</span>
             </a>
             <div class="mt-16"><h1 class="ls-tight fw-bolder display-6 text-white mb-5">
                     Selamat Datang di Sistem Pakar Diagnosa Hama Tanaman Jambu
@@ -38,8 +43,9 @@
         class="col-12 col-md-12 col-lg-7 offset-lg-5 min-vh-100 overflow-y-auto d-flex flex-column justify-content-center position-relative bg-body rounded-top-start-lg-4 border-start-lg shadow-soft-5">
         <div class="w-md-50 mx-auto px-10 px-md-0 py-10">
             <div class="mb-10">
-                <a class="d-inline-block d-lg-none mb-10" href="{{ route('home') }}">
-                    <img src="{{ asset('assets/images/logo-dark.png') }}" class="h-rem-10" alt="...">
+                <a class="d-inline-flex d-lg-none align-items-center gap-3 mb-10" href="{{ route('home') }}">
+                    <img src="{{ asset('assets/images/icon.svg') }}" class="h-rem-10 w-rem-10 rounded-circle" alt="Logo Pakar Jambu Kristal">
+                    <span class="h4 fw-bolder text-heading mb-0">Pakar Jambu Kristal</span>
                 </a>
                 <h1 class="ls-tight fw-bolder h3">Buat Password Baru</h1>
                 <div class="mt-3 text-sm text-muted">

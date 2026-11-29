@@ -16,13 +16,14 @@
 
     <link rel="stylesheet" href="https://cdn.datatables.net/2.0.0/css/dataTables.bootstrap5.min.css">
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/icon.svg') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon/apple-touch-icon.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon/favicon-16x16.png') }}">
     <link rel="manifest" href="/site.webmanifest">
 
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#0f766e">
+    <meta name="theme-color" content="#0f766e">
 
     @vite(['resources/js/app.js'])
     @yield('custom_head')

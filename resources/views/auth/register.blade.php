@@ -8,6 +8,7 @@
 
     <title>Daftar — Sistem Pakar Hama Tanaman Jambu Kristal</title>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/icon.svg') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon/apple-touch-icon.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon/favicon-16x16.png') }}">
@@ -112,14 +113,7 @@
             <div class="relative z-10 flex flex-col justify-between p-12 xl:p-20 w-full">
                 <div>
                     <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                        <span
-                            class="grid h-11 w-11 place-items-center rounded-full bg-guava-leaf text-white shadow-lg shadow-teal-700/20 transition group-hover:scale-110">
-                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.563.563 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
-                            </svg>
-                        </span>
+                        <img src="{{ asset('assets/images/icon.svg') }}" alt="Logo Pakar Jambu Kristal" class="h-11 w-11 rounded-full shadow-lg shadow-teal-700/20 transition group-hover:scale-110">
                         <span class="text-lg font-bold tracking-tight text-guava-dark">Pakar Jambu Kristal</span>
                     </a>
                 </div>
@@ -173,14 +167,7 @@
             <div class="w-full max-w-md animate-fade-in-up">
                 {{-- Mobile Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-3 mb-10 lg:hidden group">
-                    <span
-                        class="grid h-11 w-11 place-items-center rounded-full bg-guava-leaf text-white shadow-lg shadow-teal-700/20">
-                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                            aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.563.563 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
-                        </svg>
-                    </span>
+                    <img src="{{ asset('assets/images/icon.svg') }}" alt="Logo Pakar Jambu Kristal" class="h-11 w-11 rounded-full shadow-lg shadow-teal-700/20">
                     <span class="text-lg font-bold tracking-tight text-guava-dark">Pakar Jambu Kristal</span>
                 </a>
 

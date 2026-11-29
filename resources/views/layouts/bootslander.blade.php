@@ -8,13 +8,14 @@
     <title>@yield('title')</title>
 
     <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/icon.svg') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/images/favicon/apple-touch-icon.png') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/images/favicon/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon/favicon-16x16.png') }}">
     <link rel="manifest" href="/site.webmanifest">
 
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="msapplication-TileColor" content="#0f766e">
+    <meta name="theme-color" content="#0f766e">
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Montserrat:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
@@ -49,7 +50,8 @@
 
         <div class="logo">
             <h1>
-                <a href="{{ route('home') }}">
+                <a href="{{ route('home') }}" class="d-flex align-items-center gap-2">
+                   <img src="{{ asset('assets/images/icon.svg') }}" alt="Logo Pakar Jambu Kristal" style="height:40px;width:40px;border-radius:50%">
                    <span>Pakar Jambu</span>
                 </a>
             </h1>
