@@ -1,0 +1,48 @@
+# Development services: MySQL + phpMyAdmin.
+# Laravel itself runs on the host (Herd / `php artisan serve`).
+#
+# Usage:
+#   docker compose -f docker-compose.dev.yml up -d
+#   docker compose -f docker-compose.dev.yml down        # stop
+#   docker compose -f docker-compose.dev.yml down -v     # stop + wipe data
+#
+# Values are read from .env (DB_DATABASE, DB_PASSWORD, DB_PORT, FORWARD_PMA_PORT).
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sistem-pakar-jambu-dev-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_DATABASE:-db_sistem_pakar_jambu}
+    ports:
+      - "${DB_PORT:-13306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: sistem-pakar-jambu-dev-phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: ${DB_PASSWORD:-root}
+      UPLOAD_LIMIT: 64M
+    ports:
+      - "${FORWARD_PMA_PORT:-18080}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+    name: sistem-pakar-jambu-dev-mysql-data
